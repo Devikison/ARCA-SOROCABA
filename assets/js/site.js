@@ -93,16 +93,56 @@
       return 'R$ ' + (n % 1 === 0 ? String(n) : n.toFixed(2).replace('.', ','));
     }
 
+    // PIX Copia e Cola (BR Code estático do Banco Central) com o valor já preenchido
+    var PIX_CHAVE = '19831448000185', PIX_NOME = 'ARCA SOROCABA', PIX_CIDADE = 'SOROCABA';
+    function campo(id, valor) { return id + ('0' + valor.length).slice(-2) + valor; }
+    function crc16(txt) {
+      var crc = 0xFFFF;
+      for (var i = 0; i < txt.length; i++) {
+        crc ^= txt.charCodeAt(i) << 8;
+        for (var j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+      }
+      return ('000' + crc.toString(16).toUpperCase()).slice(-4);
+    }
+    function codigoPix(valor) {
+      var corpo = campo('00', '01') +
+        campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', PIX_CHAVE)) +
+        campo('52', '0000') + campo('53', '986') +
+        campo('54', valor.toFixed(2)) +
+        campo('58', 'BR') + campo('59', PIX_NOME) + campo('60', PIX_CIDADE) +
+        campo('62', campo('05', '***')) + '6304';
+      return corpo + crc16(corpo);
+    }
+    window.arcaCodigoPix = codigoPix;
+    var pixBtn = doarRoot.querySelector('.btn-pix');
+
     function refresh() {
       var v = currentValue();
       var mensal = state.freq === 'mensal';
       impactoText.textContent = IMPACTOS[state.valor] || IMPACTOS.other;
       otherWrap.classList.toggle('is-visible', state.valor === 0);
       var resumo = document.getElementById('doarResumo');
-      var pixValor = document.getElementById('pixValor');
       var pixMensal = document.getElementById('pixMensal');
       if (resumo) resumo.textContent = v > 0 ? fmt(v) + (mensal ? ' por mês' : ' (doação única)') : 'Escolha um valor';
-      if (pixValor) pixValor.textContent = v > 0 ? fmt(v) : 'que você escolheu';
+      doarRoot.querySelectorAll('.pix-valor').forEach(function (el) { el.textContent = fmt(v); });
+      var p1 = document.getElementById('pixPasso1'), p2 = document.getElementById('pixPasso2'), p3 = document.getElementById('pixPasso3');
+      var rot = document.getElementById('pixBtnRot'), aviso = document.getElementById('pixMsg');
+      if (v > 0) {
+        var cents = Math.round(v * 100) / 100;
+        if (pixBtn) pixBtn.setAttribute('data-pix-key', codigoPix(cents));
+        if (rot) rot.textContent = 'Copiar PIX de ' + fmt(v);
+        if (p1) p1.innerHTML = 'Copie o código PIX com o valor de <strong>' + fmt(v) + '</strong>.';
+        if (p2) p2.innerHTML = 'No app do seu banco, escolha <strong>PIX Copia e Cola</strong> e cole o código.';
+        if (p3) p3.innerHTML = 'O valor de <strong>' + fmt(v) + '</strong> já aparece preenchido. Confira o nome da ARCA e confirme.';
+        if (aviso) aviso.textContent = 'Código PIX de ' + fmt(v) + ' copiado. Abra o app do seu banco, escolha PIX Copia e Cola e cole.';
+      } else {
+        if (pixBtn) pixBtn.removeAttribute('data-pix-key');
+        if (rot) rot.textContent = 'Copiar chave PIX';
+        if (p1) p1.textContent = 'Copie a chave PIX da ARCA (é o CNPJ da associação).';
+        if (p2) p2.innerHTML = 'No app do seu banco, escolha <strong>PIX</strong> e cole a chave.';
+        if (p3) p3.textContent = 'Digite o valor que você escolheu e confirme.';
+        if (aviso) aviso.textContent = 'Chave PIX copiada. Agora é só colar no app do seu banco.';
+      }
       if (pixMensal) pixMensal.classList.toggle('is-visible', mensal);
       var contaBig = document.getElementById('contaBig');
       var contaText = document.getElementById('contaText');

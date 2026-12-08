@@ -678,3 +678,5 @@ main,.site-footer{position:relative;z-index:0;isolation:isolate}
   .stack-on>*{box-shadow:var(--ring),0 -10px 30px -14px rgba(11,29,63,.28),var(--s-1)}
   .stack-on>.help-card--main{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 -10px 30px -14px rgba(11,29,63,.28),var(--s-1)}
 }
+.btn-pix-rot{white-space:nowrap}
+@media (max-width:400px){.pix-card .btn.btn-pix{padding-left:14px;padding-right:14px;gap:8px}.btn-pix-rot{font-size:15px}.pix-key span{font-size:14px}}
