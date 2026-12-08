@@ -709,8 +709,9 @@ main,.site-footer{position:relative;z-index:0;isolation:isolate}
 .pix-nobr{white-space:nowrap}
 /* resumo da doação: empilhado (rótulo, valor e frequência pequena), nunca estoura */
 .resumo,.resumo strong,.resumo strong.is-longo{display:grid;justify-items:start;text-align:left}
-.resumo{gap:4px;padding:14px 18px}
+.resumo{gap:4px;padding:14px 18px;justify-content:stretch;grid-template-columns:minmax(0,1fr)}
 .resumo strong,.resumo strong.is-longo{gap:2px;font-size:clamp(26px,2.2vw,32px);line-height:1.15;white-space:normal}
 .resumo-valor{white-space:nowrap}
 .freq-desk{display:none}
 .freq-mob{display:inline;font-family:'Poppins',sans-serif;font-weight:500;font-size:13.5px;letter-spacing:0;line-height:1.4;color:var(--on-dark)}
+@media (max-width:760px){.resumo,.resumo strong,.resumo strong.is-longo{justify-items:center;text-align:center}}
