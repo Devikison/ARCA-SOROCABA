@@ -464,8 +464,10 @@
           var fundo = saida;
           for (var j = i + 1; j < n; j++) fundo += chegada[j];
           escalas[i] = fundo < 0.002 ? 1 : Math.max(0.74, 1 - fundo * 0.045);
-          // depois que o último chegou, todos ficam travados no lugar deles e sobem a mesma distância
-          alvos[i] = (subida < 0 && i < n - 1) ? (card._topo || 84) + subida : topos[i];
+          // card que já chegou ao lugar dele fica travado ali, mesmo que seja mais alto que os da frente
+          // (o navegador soltaria antes da hora); só sobe quando o último chega, todos juntos
+          var lugar = card._topo || 84;
+          alvos[i] = (i < n - 1 && topos[i] <= lugar + 0.5) ? lugar + subida : topos[i];
         });
         itens.forEach(function (card, i) {
           var ty = alvos[i] - topos[i];
