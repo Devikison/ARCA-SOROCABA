@@ -537,6 +537,9 @@ html{scrollbar-color:auto;scrollbar-width:auto}
 }
 @media (max-width:560px){.footer-pills{justify-items:center}}
 @media (max-width:480px){.pix-line{flex-direction:column;align-items:center}.pix-pill{font-size:13.5px;gap:5px;padding-left:16px}.pix-copy,.pix-ic{margin-left:4px}}
+/* celulares estreitos: tudo numa linha só, sem empurrar a página para o lado */
+.pix-pill>*{flex:none}
+@media (max-width:400px){.pix-extra{display:none}.pix-pill,.footer-nav .pix-pill{font-size:13px;gap:4px;padding-left:14px;min-height:46px}.pix-copy,.pix-ic,.footer-nav .pix-copy,.footer-nav .pix-ic{width:32px;height:32px;margin-left:3px}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .closing{display:grid;gap:18px;justify-items:center;text-align:center}
 .closing .lede{margin:0}
