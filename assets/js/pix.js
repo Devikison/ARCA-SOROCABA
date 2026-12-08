@@ -36,10 +36,12 @@
         copyText(btn.getAttribute('data-pix-key') || PIX_KEY);
         if (msg) msg.classList.add('is-visible');
         if (pilula) pilula.classList.add('is-copiado');
+        btn.classList.add('is-copiado');
         clearTimeout(timer);
         timer = setTimeout(function () {
           if (msg) msg.classList.remove('is-visible');
           if (pilula) pilula.classList.remove('is-copiado');
+          btn.classList.remove('is-copiado');
         }, Number(btn.getAttribute('data-pix-tempo')) || 9000);
       });
     });
