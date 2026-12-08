@@ -65,6 +65,75 @@
     trilho.appendChild(lista(false));
     trilho.appendChild(lista(true));
     alvo.appendChild(trilho);
+    animar(alvo, trilho);
+  }
+
+  /* Passa sozinho o tempo todo (não para com o mouse em cima).
+     Segurar e arrastar, com mouse ou dedo, leva as logos para frente ou para trás;
+     ao soltar, volta com suavidade ao ritmo normal. */
+  function animar(janela, trilho) {
+    var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var RITMO = -42;     // px por segundo (negativo = para a esquerda)
+    var RETOMADA = 2.4;  // quanto maior, mais rápido volta ao ritmo depois de soltar
+    var x = 0, v = semMovimento ? 0 : RITMO, volta = 0;
+    var arrastando = false, ultimoX = 0, ultimoT = 0, moveu = 0;
+
+    function medir() { volta = trilho.children[1].offsetLeft - trilho.children[0].offsetLeft; }
+    function posicionar() {
+      if (volta > 0) {
+        while (x <= -volta) x += volta;
+        while (x > 0) x -= volta;
+      }
+      trilho.style.transform = 'translate3d(' + x + 'px,0,0)';
+    }
+    medir();
+    window.addEventListener('resize', medir);
+    window.addEventListener('load', medir);
+    Array.prototype.forEach.call(trilho.querySelectorAll('img'), function (img) {
+      if (!img.complete) img.addEventListener('load', medir);
+    });
+
+    janela.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      arrastando = true; moveu = 0; v = 0;
+      ultimoX = e.clientX; ultimoT = e.timeStamp;
+      janela.classList.add('is-dragging');
+      janela.setPointerCapture(e.pointerId);
+    });
+    janela.addEventListener('pointermove', function (e) {
+      if (!arrastando) return;
+      var dx = e.clientX - ultimoX;
+      var dt = Math.max(e.timeStamp - ultimoT, 1) / 1000;
+      x += dx; moveu += Math.abs(dx);
+      v = 0.75 * (dx / dt) + 0.25 * v;
+      ultimoX = e.clientX; ultimoT = e.timeStamp;
+      posicionar();
+    });
+    function soltar(e) {
+      if (!arrastando) return;
+      arrastando = false;
+      janela.classList.remove('is-dragging');
+      if (e.timeStamp - ultimoT > 90) v = 0;  // segurou parado antes de soltar: sem embalo
+      v = Math.max(-2400, Math.min(2400, v));
+    }
+    janela.addEventListener('pointerup', soltar);
+    janela.addEventListener('pointercancel', soltar);
+    janela.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    var visivel = true, antes = 0;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; antes = 0; }).observe(janela);
+    }
+    (function passo(agora) {
+      requestAnimationFrame(passo);
+      if (!visivel || arrastando) { antes = 0; return; }
+      var dt = antes ? Math.min((agora - antes) / 1000, 0.05) : 0;
+      antes = agora;
+      var alvo = semMovimento ? 0 : RITMO;
+      v += (alvo - v) * (1 - Math.exp(-dt * RETOMADA));
+      x += v * dt;
+      posicionar();
+    })(0);
   }
 
   function iniciar() {
