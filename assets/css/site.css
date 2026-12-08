@@ -135,7 +135,7 @@ html{scrollbar-color:auto;scrollbar-width:auto}
 .hero-text{display:grid;gap:clamp(16px,1.7vw,24px);justify-items:start;align-content:center}
 .hero h1{font-size:clamp(36px,4.7vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--blue)}
-@media (min-width:901px){.hero h1 em.em-celular{color:inherit}}  /* no computador só "linda do amor." fica azul */
+.hero h1 em.em-celular{color:inherit}  /* só "linda do amor." fica azul, no computador e no celular */
 .hero .lede{margin:0}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badges li{padding:7px 13px;border-radius:999px;background:var(--white);font-size:14px;font-weight:500;color:var(--body);box-shadow:0 0 0 1px var(--tint-2)}
