@@ -715,3 +715,5 @@ main,.site-footer{position:relative;z-index:0;isolation:isolate}
 .freq-desk{display:none}
 .freq-mob{display:inline;font-family:'Poppins',sans-serif;font-weight:500;font-size:13.5px;letter-spacing:0;line-height:1.4;color:var(--on-dark)}
 @media (max-width:760px){.resumo,.resumo strong,.resumo strong.is-longo{justify-items:center;text-align:center}}
+.br-desk{display:none}
+@media (min-width:900px){.br-desk{display:inline}.lede:has(.br-desk){max-width:none}}
