@@ -680,3 +680,12 @@ main,.site-footer{position:relative;z-index:0;isolation:isolate}
 }
 .btn-pix-rot{white-space:nowrap}
 @media (max-width:400px){.pix-card .btn.btn-pix{padding-left:14px;padding-right:14px;gap:8px}.btn-pix-rot{font-size:15px}.pix-key span{font-size:14px}}
+/* QR Code do PIX: só no computador */
+.pix-qr{display:none}
+@media (min-width:900px){
+  .pix-qr:not([hidden]){display:flex;align-items:center;gap:18px;padding:14px;border-radius:var(--r-md);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .pix-qr-img{flex:none;width:136px;height:136px;padding:6px;border-radius:14px;background:#fff}
+  .pix-qr-img svg{display:block;width:100%;height:100%}
+  .pix-qr p{margin:0;font-size:15px;line-height:1.5;color:var(--on-dark)}
+  .pix-qr p strong{color:#fff}
+}

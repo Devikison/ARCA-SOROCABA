@@ -115,6 +115,7 @@
     }
     window.arcaCodigoPix = codigoPix;
     var pixBtn = doarRoot.querySelector('.btn-pix');
+    var qrBox = document.getElementById('pixQr'), qrImg = document.getElementById('pixQrImg');
 
     function refresh() {
       var v = currentValue();
@@ -135,8 +136,18 @@
         if (p2) p2.innerHTML = 'No app do seu banco, escolha <strong>PIX Copia e Cola</strong> e cole o código.';
         if (p3) p3.innerHTML = 'O valor de <strong>' + fmt(v) + '</strong> já aparece preenchido. Confira o nome da ARCA e confirme.';
         if (aviso) aviso.textContent = 'Código PIX de ' + fmt(v) + ' copiado. Abra o app do seu banco, escolha PIX Copia e Cola e cole.';
+        if (qrBox && window.arcaQR) {
+          var codigo = codigoPix(cents);
+          if (qrBox.dataset.codigo !== codigo) {
+            qrBox.dataset.codigo = codigo;
+            qrImg.innerHTML = window.arcaQR.svg(codigo, 'QR Code do PIX de ' + fmt(v) + ' para a ARCA Sorocaba');
+          }
+          qrBox.hidden = false;
+          doarRoot.querySelectorAll('.pix-qr-valor').forEach(function (el) { el.textContent = fmt(v); });
+        }
       } else {
         if (pixBtn) pixBtn.removeAttribute('data-pix-key');
+        if (qrBox) qrBox.hidden = true;
         if (rot) rot.textContent = 'Copiar chave PIX';
         if (p1) p1.textContent = 'Copie a chave PIX da ARCA (é o CNPJ da associação).';
         if (p2) p2.innerHTML = 'No app do seu banco, escolha <strong>PIX</strong> e cole a chave.';
