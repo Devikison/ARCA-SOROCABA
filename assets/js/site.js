@@ -124,7 +124,8 @@
       otherWrap.classList.toggle('is-visible', state.valor === 0);
       var resumo = document.getElementById('doarResumo');
       var pixMensal = document.getElementById('pixMensal');
-      if (resumo) resumo.textContent = v > 0 ? fmt(v) + (mensal ? ' por mês' : ' (doação única)') : 'Escolha um valor';
+      if (resumo) resumo.textContent = v > 0 ? fmt(v) + (mensal ? ' por mês' : ' uma vez') : 'Escolha um valor';
+      if (resumo) resumo.classList.toggle('is-longo', resumo.textContent.length > 14);
       doarRoot.querySelectorAll('.pix-valor').forEach(function (el) { el.textContent = fmt(v); });
       var p1 = document.getElementById('pixPasso1'), p2 = document.getElementById('pixPasso2'), p3 = document.getElementById('pixPasso3');
       var rot = document.getElementById('pixBtnRot'), aviso = document.getElementById('pixMsg');
