@@ -700,3 +700,7 @@ main,.site-footer{position:relative;z-index:0;isolation:isolate}
 .resumo>span{flex:none;white-space:nowrap}
 .resumo strong{white-space:nowrap;text-align:right;min-width:0;font-size:clamp(18px,9.4cqi,30px)}
 .resumo strong.is-longo{font-size:clamp(16px,7.2cqi,28px)}
+/* aviso do "doar todo mês" em amarelo */
+.pix-mensal.is-visible{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:rgba(246,198,29,.1);box-shadow:inset 0 0 0 1px rgba(246,198,29,.45);color:var(--yellow);font-size:15px;line-height:1.5}
+.pix-mensal svg{flex:none;width:22px;height:22px;margin-top:1px}
+.pix-mensal strong{color:#FFD84A;font-weight:700}
