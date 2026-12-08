@@ -287,6 +287,7 @@ html{scrollbar-color:auto;scrollbar-width:auto}
 .guardiao-text{padding:clamp(26px,4.4vw,72px);display:grid;gap:clamp(14px,1.6vw,20px);justify-items:start;align-content:center}
 .guardiao h2{color:var(--white)}
 .guardiao .lede{color:#E4E9FB;margin:0}
+@media (max-width:760px){.guardiao-text{justify-items:center;text-align:center}}  /* celular: card do Guardião centralizado */
 .guardiao-photo{margin:0;min-height:280px;position:relative}
 .guardiao-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
 @media (min-width:900px){

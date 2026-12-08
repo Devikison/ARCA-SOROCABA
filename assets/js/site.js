@@ -446,35 +446,48 @@
       var vh = window.innerHeight;
       pilhas.forEach(function (itens) {
         var n = itens.length;
-        var rects = itens.map(function (c) { return c.getBoundingClientRect(); });
+        // posição de cada card sem o deslocamento que nós mesmos aplicamos
+        var topos = itens.map(function (c) { return c.getBoundingClientRect().top - (c._ty || 0); });
+        var alturas = itens.map(function (c) { return c.offsetHeight; });
         // quanto cada card já chegou no lugar dele na pilha (0 a 1)
         var chegada = itens.map(function (c, j) {
           if (j === 0) return 0;
-          var curso = Math.min(itens[j - 1].offsetHeight, vh * 0.8);
-          return limitar(1 - (rects[j].top - (c._topo || 84)) / curso);
+          var curso = Math.min(alturas[j - 1], vh * 0.8);
+          return limitar(1 - (topos[j] - (c._topo || 84)) / curso);
         });
-        // depois que o último chega, a pilha toda segue afundando até sair da seção
+        // o último card não prende: quando ele passa do lugar dele, a pilha inteira sobe junto
         var ultimo = itens[n - 1];
-        var saida = limitar(((ultimo._topo || 84) - rects[n - 1].top) / (vh * 0.55));
+        var subida = Math.min(0, topos[n - 1] - (ultimo._topo || 84));
+        var saida = limitar(-subida / (vh * 0.55));
+        var escalas = [], alvos = [];
         itens.forEach(function (card, i) {
           var fundo = saida;
           for (var j = i + 1; j < n; j++) fundo += chegada[j];
-          if (fundo < 0.002) {
+          escalas[i] = fundo < 0.002 ? 1 : Math.max(0.74, 1 - fundo * 0.045);
+          // depois que o último chegou, todos ficam travados no lugar deles e sobem a mesma distância
+          alvos[i] = (subida < 0 && i < n - 1) ? (card._topo || 84) + subida : topos[i];
+        });
+        itens.forEach(function (card, i) {
+          var ty = alvos[i] - topos[i];
+          if (Math.abs(ty) < 0.5) ty = 0;
+          card._ty = ty;
+          var escala = escalas[i];
+          if (escala === 1 && ty === 0) {
             card.style.transform = '';
             card.style.filter = '';
             card.style.clipPath = '';
             return;
           }
-          var escala = Math.max(0.74, 1 - fundo * 0.045);
+          var fundo = (1 - escala) / 0.045;
           var luz = Math.max(0.6, 1 - fundo * 0.08);
-          card.style.transform = 'scale(' + escala.toFixed(4) + ')';
-          card.style.filter = 'brightness(' + luz.toFixed(3) + ')';
+          card.style.transform = (ty ? 'translateY(' + ty.toFixed(1) + 'px) ' : '') + 'scale(' + escala.toFixed(4) + ')';
+          card.style.filter = escala < 1 ? 'brightness(' + luz.toFixed(3) + ')' : '';
           // card de trás mais alto que o da frente: corta o pé para não aparecer por baixo
           var corte = 0;
           if (i + 1 < n) {
             var base = Infinity;
-            for (var k = i + 1; k < n; k++) if (chegada[k] > 0) base = Math.min(base, rects[k].bottom);
-            var sobra = rects[i].top + card.offsetHeight * escala - base;
+            for (var k = i + 1; k < n; k++) if (chegada[k] > 0) base = Math.min(base, alvos[k] + alturas[k] * escalas[k]);
+            var sobra = alvos[i] + alturas[i] * escala - base;
             if (sobra > 0) corte = sobra / escala;
           }
           card.style.clipPath = corte > 0 ? 'inset(0 0 ' + corte.toFixed(1) + 'px 0 round ' + (card._raio || '0px') + ')' : '';
@@ -510,7 +523,7 @@
           pilhas.push(itens);
         } else {
           grade.classList.remove('stack-on');
-          itens.forEach(function (c) { c.style.transform = ''; c.style.filter = ''; c.style.clipPath = ''; c.style.removeProperty('--stack-top'); });
+          itens.forEach(function (c) { c._ty = 0; c.style.transform = ''; c.style.filter = ''; c.style.clipPath = ''; c.style.removeProperty('--stack-top'); });
         }
       });
       medir();
