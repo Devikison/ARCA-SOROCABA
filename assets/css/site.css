@@ -509,6 +509,19 @@ html{scrollbar-color:auto;scrollbar-width:auto}
 .faq-a a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .pix-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .pix-line span{padding:8px 14px;border-radius:999px;background:var(--tint);font-size:15px;color:var(--body)}
+/* pílula do CNPJ com botão de copiar e pílula do WhatsApp clicável */
+.pix-line .pix-pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--tint);font-size:15px;color:var(--body);text-decoration:none}
+.pix-line .pix-pill strong{margin-left:2px}
+.pix-copy{position:relative;display:grid;place-items:center;width:30px;height:30px;flex:none;border:0;border-radius:50%;background:var(--white);color:var(--blue);box-shadow:0 0 0 1px var(--tint-2);transition:background-color .25s,color .25s,transform .25s var(--ease)}
+.pix-copy svg{grid-area:1/1;transition:opacity .25s,transform .35s var(--ease)}
+.pix-copy .ic-ok{opacity:0;transform:scale(.5)}
+.pix-pill:has(.is-visible) .pix-copy{background:#16A34A;color:var(--white);box-shadow:none}
+.pix-pill:has(.is-visible) .ic-copiar{opacity:0;transform:scale(.5)}
+.pix-pill:has(.is-visible) .ic-ok{opacity:1;transform:none}
+.pix-wa{padding-right:14px;transition:background-color .25s,color .25s}
+.pix-wa svg{color:var(--blue);transition:transform .3s var(--ease)}
+@media (hover:hover){.pix-copy:hover{background:var(--blue);color:var(--white)}.pix-wa:hover{background:var(--tint-2)}.pix-wa:hover svg{transform:translate(2px,-2px)}}
+.pix-line .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .closing{display:grid;gap:18px;justify-items:center;text-align:center}
 .closing .lede{margin:0}
 .error-page{min-height:60svh;padding-block:var(--gap);display:grid;gap:20px;align-content:center;justify-items:center;text-align:center}

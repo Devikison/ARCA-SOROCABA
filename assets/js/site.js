@@ -50,6 +50,15 @@
     }
     btn.addEventListener('click', function () {
       var isOpen = item.classList.toggle('is-open');
+      if (isOpen) {  // só uma resposta aberta por vez: fecha a que estava aberta
+        var lista = item.parentElement;
+        Array.prototype.forEach.call(lista.querySelectorAll(':scope > .faq-item.is-open'), function (outro) {
+          if (outro === item) return;
+          outro.classList.remove('is-open');
+          outro.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+          outro.querySelector('.faq-sign').textContent = '+';
+        });
+      }
       btn.setAttribute('aria-expanded', String(isOpen));
       sign.textContent = isOpen ? '−' : '+';
     });
@@ -84,7 +93,7 @@
       if (msg) {
         msg.classList.add('is-visible');
         clearTimeout(timer);
-        timer = setTimeout(function () { msg.classList.remove('is-visible'); }, 9000);
+        timer = setTimeout(function () { msg.classList.remove('is-visible'); }, Number(btn.getAttribute('data-pix-tempo')) || 9000);
       }
     });
   });
