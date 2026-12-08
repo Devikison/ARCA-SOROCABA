@@ -706,3 +706,4 @@ main,.site-footer{position:relative;z-index:0;isolation:isolate}
 .pix-mensal strong{color:#FFD84A;font-weight:700}
 .pix-note{text-align:center;text-wrap:balance;max-width:34em;margin-left:auto;margin-right:auto}
 .pix-valor,.pix-qr-valor,#doarResumo{white-space:nowrap}
+.pix-nobr{white-space:nowrap}

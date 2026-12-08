@@ -133,8 +133,8 @@
         var cents = Math.round(v * 100) / 100;
         if (pixBtn) pixBtn.setAttribute('data-pix-key', codigoPix(cents));
         if (rot) rot.textContent = 'Copiar PIX de ' + fmt(v);
-        if (p1) p1.innerHTML = 'Copie o código PIX com o valor de <strong class="pix-valor">' + fmt(v) + '</strong>.';
-        if (p2) p2.innerHTML = 'No app do seu banco, escolha <strong>PIX Copia e Cola</strong> e cole o código.';
+        if (p1) p1.innerHTML = 'Copie o código <span class="pix-nobr">PIX de <strong class="pix-valor">' + fmt(v) + '</strong>.</span>';
+        if (p2) p2.innerHTML = 'No app do seu banco, escolha <strong class="pix-nobr">PIX Copia e Cola</strong> e cole o código.';
         if (p3) p3.innerHTML = 'O valor de <strong class="pix-valor">' + fmt(v) + '</strong> já aparece preenchido. Confira o nome da ARCA e confirme.';
         if (aviso) aviso.textContent = 'Código PIX de ' + fmt(v) + ' copiado. Abra o app do seu banco, escolha PIX Copia e Cola e cole.';
         if (qrBox && window.arcaQR) {
