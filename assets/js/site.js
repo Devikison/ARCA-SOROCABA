@@ -41,6 +41,13 @@
   document.querySelectorAll('.faq-item').forEach(function (item) {
     var btn = item.querySelector('.faq-q');
     var sign = item.querySelector('.faq-sign');
+    var resposta = item.querySelector('.faq-a');
+    if (resposta) {  // embrulha a resposta para abrir e fechar com transição suave de altura
+      var caixa = document.createElement('div');
+      caixa.className = 'faq-box';
+      resposta.parentNode.insertBefore(caixa, resposta);
+      caixa.appendChild(resposta);
+    }
     btn.addEventListener('click', function () {
       var isOpen = item.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(isOpen));

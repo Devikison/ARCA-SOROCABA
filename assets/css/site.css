@@ -489,6 +489,19 @@ html{scrollbar-color:auto;scrollbar-width:auto}
 .faq-q{width:100%;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:14px clamp(18px,2vw,26px);text-align:left;font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(17px,1.4vw,20px);line-height:1.25;color:var(--ink)}
 .faq-sign{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);font-size:22px;line-height:1;color:var(--blue)}
 .faq-a{display:none;padding:0 clamp(18px,2vw,26px) 22px;margin:0;max-width:40em}
+/* abre e fecha devagar: a caixa cresce de 0 até a altura da resposta */
+.faq-box{display:grid;overflow:hidden;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1)}
+.faq-box>.faq-a{display:block;min-height:0;overflow:hidden;padding-bottom:0;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1)}
+.faq-box>.faq-a::after{content:"";display:block;height:22px}
+.faq-item.is-open .faq-box{grid-template-rows:1fr}
+.faq-item.is-open .faq-box>.faq-a{opacity:1;transform:none;transition-delay:.12s,0s}
+.faq-sign{transition:transform .5s cubic-bezier(.4,0,.2,1),background-color .3s}
+.faq-item.is-open .faq-sign{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.faq-box,.faq-box>.faq-a,.faq-sign{transition:none}}
+/* FAQ do Guardião: título centralizado em cima, perguntas embaixo */
+.duo--faq{grid-template-columns:minmax(0,1fr)!important;gap:clamp(28px,3.4vw,48px)}
+.duo--faq .duo-head{justify-items:center;text-align:center;align-self:auto}
+.duo--faq .faq-list{width:100%;max-width:860px;margin-inline:auto}
 .faq-item.is-open .faq-a{display:block}
 .faq-a p{margin:0 0 10px}
 .faq-ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
