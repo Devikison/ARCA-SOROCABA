@@ -84,7 +84,7 @@
         while (x <= -volta) x += volta;
         while (x > 0) x -= volta;
       }
-      trilho.style.transform = 'translate3d(' + x + 'px,0,0)';
+      trilho.style.transform = 'translateX(' + x + 'px)';
     }
     medir();
     window.addEventListener('resize', medir);

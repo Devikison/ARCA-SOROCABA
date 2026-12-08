@@ -9,7 +9,7 @@
   will-change:transform,opacity,filter;
 }
 .site-header.is-hidden{
-  transform:translateY(calc(-100% - 28px));
+  transform:translate3d(0,calc(-100% - 28px),0);
   opacity:0;
   filter:blur(8px);
   pointer-events:none;

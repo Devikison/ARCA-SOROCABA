@@ -268,7 +268,7 @@
         while (t.x <= -t.volta) t.x += t.volta;
         while (t.x > 0) t.x -= t.volta;
       }
-      t.el.style.transform = 'translate3d(' + t.x + 'px,0,0)';
+      t.el.style.transform = 'translateX(' + t.x + 'px)';
     }
     medir();
     window.addEventListener('resize', medir);
