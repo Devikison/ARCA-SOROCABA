@@ -3,7 +3,6 @@
   'use strict';
 
   var WA_NUMBER = '5515997124769';
-  var PIX_KEY = '19.831.448/0001-85';
 
   function waLink(text) {
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
@@ -61,40 +60,6 @@
       }
       btn.setAttribute('aria-expanded', String(isOpen));
       sign.textContent = isOpen ? '−' : '+';
-    });
-  });
-
-  // ---------- copiar chave PIX (qualquer botão com data-pix-copy) ----------
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
-    }
-    fallbackCopy(text);
-    return Promise.resolve();
-  }
-  function fallbackCopy(text) {
-    var area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    area.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(area);
-  }
-
-  document.querySelectorAll('[data-pix-copy]').forEach(function (btn) {
-    var scope = btn.closest('[data-pix-scope]') || btn.parentElement;
-    var msg = scope.querySelector('[data-pix-msg]');
-    var timer;
-    btn.addEventListener('click', function () {
-      copyText(PIX_KEY);
-      if (msg) {
-        msg.classList.add('is-visible');
-        clearTimeout(timer);
-        timer = setTimeout(function () { msg.classList.remove('is-visible'); }, Number(btn.getAttribute('data-pix-tempo')) || 9000);
-      }
     });
   });
 
